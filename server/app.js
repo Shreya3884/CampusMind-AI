@@ -1,0 +1,18 @@
+import express from "express";
+import cors from "cors";
+import rateLimit from "express-rate-limit";
+import authRoutes from "./routes/authRoutes.js";
+import academicRoutes from "./routes/academicRoutes.js";
+import aiRoutes from "./routes/aiRoutes.js";
+import {protect} from "./middleware/auth.js";
+import {notFound,errorHandler} from "./middleware/error.js";
+const app=express();
+app.use(cors({origin:process.env.CLIENT_URL||"http://localhost:5173"}));
+app.use(express.json({limit:"1mb"}));
+app.use("/api",rateLimit({windowMs:15*60*1000,max:200}));
+app.get("/api/health",(req,res)=>res.json({success:true,message:"CampusMind API is running"}));
+app.use("/api/auth",authRoutes);
+app.use("/api",protect,academicRoutes);
+app.use("/api/ai",protect,aiRoutes);
+app.use(notFound);app.use(errorHandler);
+export default app;
