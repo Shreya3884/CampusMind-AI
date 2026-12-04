@@ -1,1 +1,57 @@
-import Module from"../components/Module";import{useState}from"react";export default function Work(){const[tab,setTab]=useState("assignments");return <><div className="page-heading"><div><p className="eyebrow">STAY ON TRACK</p><h1>Assignments & tasks</h1><p className="muted">Keep deadlines and daily study work under control.</p></div></div><div className="tabs module-tabs"><button className={tab==="assignments"?"selected":""} onClick={()=>setTab("assignments")}>Assignments</button><button className={tab==="tasks"?"selected":""} onClick={()=>setTab("tasks")}>Study tasks</button></div>{tab==="assignments"?<Module title="Assignments" endpoint="/assignments" fields={[{name:"title",label:"Title"},{name:"description",label:"Description",required:false},{name:"dueDate",label:"Due date",type:"date"},{name:"priority",label:"Priority",type:"select",options:["low","medium","high"]}]} columns={[{key:"title",label:"Title"},{key:"dueDate",label:"Due date",render:r=>r.dueDate?new Date(r.dueDate).toLocaleDateString():"—"},{key:"priority",label:"Priority"},{key:"status",label:"Status"}]}/>:<Module title="Tasks" endpoint="/tasks" fields={[{name:"title",label:"Task title"},{name:"description",label:"Description",required:false},{name:"dueDate",label:"Due date",type:"date",required:false},{name:"estimatedMinutes",label:"Estimated minutes",type:"number",required:false},{name:"priority",label:"Priority",type:"select",options:["low","medium","high"]}]} columns={[{key:"title",label:"Task"},{key:"dueDate",label:"Due date"},{key:"priority",label:"Priority"},{key:"status",label:"Status"}]}/>}</>}
+
+import Module from "../components/Module";
+
+// Subjects Page
+export default function Subjects() {
+  // Subject form fields
+  const fields = [
+    {
+      name: "name",
+      label: "Subject name",
+    },
+    {
+      name: "code",
+      label: "Subject code",
+      required: false,
+    },
+    {
+      name: "faculty",
+      label: "Faculty",
+      required: false,
+    },
+    {
+      name: "targetAttendance",
+      label: "Target attendance (%)",
+      type: "number",
+    },
+  ];
+
+  // Subject table columns
+  const columns = [
+    {
+      key: "name",
+      label: "Subject",
+    },
+    {
+      key: "code",
+      label: "Code",
+    },
+    {
+      key: "faculty",
+      label: "Faculty",
+    },
+    {
+      key: "targetAttendance",
+      label: "Target %",
+    },
+  ];
+
+  return (
+    <Module
+      title="Subjects"
+      endpoint="/subjects"
+      fields={fields}
+      columns={columns}
+    />
+  );
+}
